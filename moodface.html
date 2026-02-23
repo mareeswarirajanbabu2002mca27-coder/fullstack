@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mood Theme Studio</title>
+<style>
+
+body{
+    font-family: Arial;
+    text-align:center;
+    padding:40px;
+    transition:0.6s;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    width:400px;
+    margin:auto;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#output{
+    margin-top:20px;
+    font-size:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>🎬 Mood Based Theme Studio</h2>
+
+<button onclick="setMood('happy')">😊 Happy</button>
+<button onclick="setMood('sad')">😢 Sad</button>
+<button onclick="setMood('energetic')">⚡ Energetic</button>
+<button onclick="setMood('calm')">🌿 Calm</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+// USER-DEFINED FUNCTION
+function setMood(mood){
+
+    let message = generateMessage(mood);
+    let greeting = timeGreeting();
+
+    document.getElementById("output").innerHTML =
+    "<strong>"+greeting+"</strong><br>"+message;
+
+    changeTheme(mood);
+}
+
+// USER-DEFINED FUNCTION
+function generateMessage(mood){
+
+    let quotes = {
+        happy:["Keep smiling! 😄","Happiness looks good on you!"],
+        sad:["This too shall pass 💙","Stay strong, brighter days ahead."],
+        energetic:["You are unstoppable! 🚀","Channel that power!"],
+        calm:["Peace begins with you 🌿","Breathe in. Relax."]
+    };
+
+    let randomIndex = Math.floor(Math.random()*2); // STANDARD FUNCTION
+    return quotes[mood][randomIndex];
+}
+
+// USER-DEFINED FUNCTION
+function changeTheme(mood){
+
+    if(mood=="happy"){
+        document.body.style.background="linear-gradient(to right,#f6d365,#fda085)";
+    }
+    else if(mood=="sad"){
+        document.body.style.background="linear-gradient(to right,#4e73df,#1cc88a)";
+    }
+    else if(mood=="energetic"){
+        document.body.style.background="linear-gradient(to right,#ff416c,#ff4b2b)";
+    }
+    else{
+        document.body.style.background="linear-gradient(to right,#cfd9df,#e2ebf0)";
+    }
+}
+
+// STANDARD FUNCTION USAGE
+function timeGreeting(){
+    let hour = new Date().getHours();
+
+    if(hour < 12) return "Good Morning 🌅";
+    else if(hour < 18) return "Good Afternoon ☀";
+    else return "Good Evening 🌙";
+}
+
+</script>
+
+</body>
+</html>
